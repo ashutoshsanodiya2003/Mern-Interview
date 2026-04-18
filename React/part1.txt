@@ -1,0 +1,49 @@
+Q1: React mein re-render kab hota hai?
+
+Interview Answer:
+
+"React component re-render tab hota hai jab uski state change hoti hai, parent se naye props milte hain, context value update hoti hai, ya parent component re-render hota hai.
+By default, parent ke re-render hone par child components bhi re-render hote hain."
+
+✅ Q2: Parent re-render hone par child kyu re-render hota hai? Kaise rokein?
+
+Interview Answer:
+
+"React by default parent ke re-render hone par poore subtree ko re-render karta hai, kyunki wo assume karta hai ki UI change ho sakta hai.
+Chahe props same ho, child component fir bhi re-render hota hai.
+
+Isko optimize karne ke liye hum React.memo use karte hain, jo props ka shallow comparison karta hai aur agar props change nahi hue ho toh re-render skip kar deta hai.
+Saath hi useCallback aur useMemo ka use karke hum function aur object references ko stable rakhte hain."
+
+✅ Q3: Reconciliation aur Diffing Algorithm kya hai?
+
+Interview Answer:
+
+"Reconciliation wo process hai jisme React Virtual DOM ke old aur new version ko compare karta hai aur minimum changes Real DOM mein apply karta hai.
+
+Iske liye React Diffing Algorithm use karta hai jo O(n) complexity par kaam karta hai.
+
+Iske main rules hain:
+
+Agar element type change ho jaye, React pura subtree replace karta hai
+Agar type same ho, sirf changed attributes update karta hai
+Lists mein keys ka use karke elements ko efficiently track karta hai"
+
+
+✅ Q4: Keys ka purpose kya hai? Index as key kyu avoid karte hain?
+
+Interview Answer:
+
+"Keys ka purpose list items ko unique identity dena hai taaki React efficiently track kar sake ki kaunsa item add, remove ya reorder hua hai.
+
+Index as key use karna avoid karte hain, especially dynamic lists mein, kyunki isse state mismatch ho sakta hai aur React galat diffing kar sakta hai, jisse performance aur UI issues aa sakte hain."
+
+✅ Q5: React Fiber kya hai?
+
+Interview Answer:
+
+"React Fiber React ka naya reconciliation engine hai jo React 16 mein introduce hua tha.
+
+Iska main goal rendering ko smooth banana hai by breaking work into small units.
+
+Fiber updates ko prioritize kar sakta hai aur rendering ko pause, resume ya abort bhi kar sakta hai, jisse main thread block nahi hota aur UI responsive rehta hai."
