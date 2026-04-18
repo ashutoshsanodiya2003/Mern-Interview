@@ -1,0 +1,66 @@
+Question 6
+useEffect aur useLayoutEffect me difference kya hai? Kab konsa use karna chahiye?
+
+Answer:
+
+"useEffect runs after the browser paints, while useLayoutEffect runs before paint synchronously."
+
+useEffect → API calls, side effects, non-blocking
+useLayoutEffect → DOM measurement, UI flicker avoid karna
+
+
+✅ Question 7
+useMemo aur useCallback me difference kya hai? Aur real production example batao jaha ye important hai?
+
+Answer:
+
+"useMemo memoizes a computed value, while useCallback memoizes a function."
+
+useMemo → expensive calculations optimize karne ke liye
+useCallback → child component re-render avoid karne ke liye
+
+Production Example:
+
+"When passing a function to a React.memo child component, we use useCallback to prevent unnecessary re-renders."
+
+✅ Question 8
+React me state batching kya hota hai? Example do.
+
+Answer:
+
+"State batching is when React groups multiple state updates into a single re-render for better performance."
+
+Example:
+
+setCount(count + 1);
+setCount(count + 1);
+
+👉 Result: 1
+
+Correct way:
+
+setCount(prev => prev + 1);
+setCount(prev => prev + 1);
+
+👉 Result: 2
+
+✅ Question 9
+React me controlled vs uncontrolled components kya hote hain? Production me kab kya use karte ho?
+
+Answer:
+
+"Controlled components are managed by React state, while uncontrolled components are managed by the DOM using refs."
+
+Controlled → form validation, dynamic forms
+Uncontrolled → simple forms, performance optimization
+
+
+✅ Question 10
+Agar ek component me multiple useEffect hain to React unko kis order me execute karta hai?
+
+Answer:
+
+"useEffect hooks execute in the order they are declared, but their cleanup functions run in reverse order."
+
+Execution → top to bottom
+Cleanup → bottom to top
